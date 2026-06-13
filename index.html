@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NICK SOUZA - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Space Grotesk", "Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+              body: ["Inter", "sans-serif"],
+            },
+            colors: {
+              white: "var(--brutal-white)",
+              black: "var(--brutal-black)",
+              brutal: {
+                bg: "var(--brutal-bg)",
+                homeBg: "var(--brutal-homeBg)",
+                fg: "var(--brutal-fg)",
+                accent: "#D122FF",
+                magenta: "#D122FF",
+                lightMagenta: "var(--brutal-lightMagenta)",
+                lime: "#A9E61A",
+                lightLime: "var(--brutal-lightLime)",
+                yellow: "#FFCD28",
+                lightYellow: "var(--brutal-lightYellow)",
+                white: "var(--brutal-white)",
+              },
+            },
+            boxShadow: {
+              brutal: "4px 4px 0px 0px var(--brutal-shadow)",
+              "brutal-lg": "8px 8px 0px 0px var(--brutal-shadow)",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+              brutalDrop: {
+                "0%": {
+                  transform: "translateY(-100vh) rotate(15deg) scale(0.8)",
+                  opacity: "0",
+                },
+                "60%": {
+                  transform: "translateY(20px) rotate(-5deg) scale(1.05)",
+                  opacity: "1",
+                },
+                "80%": {
+                  transform: "translateY(-10px) rotate(2deg) scale(0.98)",
+                },
+                "100%": {
+                  transform: "translateY(0) rotate(0deg) scale(1)",
+                  opacity: "1",
+                },
+              },
+              cameraFlash: {
+                "0%": { transform: "scale(0.8)", opacity: "0" },
+                "100%": { transform: "scale(1)", opacity: "1" },
+              },
+              polaroidToss: {
+                "0%": {
+                  transform: "translateY(50vh) rotate(30deg) scale(0.5)",
+                  opacity: "0",
+                },
+                "50%": {
+                  transform: "translateY(-10vh) rotate(-10deg) scale(1.1)",
+                  opacity: "1",
+                },
+                "80%": {
+                  transform: "translateY(5vh) rotate(5deg) scale(0.95)",
+                  opacity: "1",
+                },
+                "100%": {
+                  transform: "translateY(0) rotate(-2deg) scale(1)",
+                  opacity: "1",
+                },
+              },
+            },
+            animation: {
+              fadeIn: "fadeIn 0.3s ease-out forwards",
+              brutalDrop:
+                "brutalDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+              cameraFlash: "cameraFlash 0.4s ease-out forwards",
+              polaroidToss:
+                "polaroidToss 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --brutal-bg: #f4efe6;
+        --brutal-homeBg: #fffdf5;
+        --brutal-fg: #262626;
+        --brutal-white: #ffffff;
+        --brutal-black: #000000;
+        --brutal-shadow: rgba(38, 38, 38, 1);
+        --brutal-lightMagenta: #f1bbff;
+        --brutal-lightLime: #e1f8a6;
+        --brutal-lightYellow: #ffeaa0;
+      }
+
+      html.dark {
+        --brutal-bg: #1a1a1a;
+        --brutal-homeBg: #111111;
+        --brutal-fg: #fdfbf7;
+        --brutal-white: #262626;
+        --brutal-black: #ffffff;
+        --brutal-shadow: rgba(253, 251, 247, 1);
+        --brutal-lightMagenta: #68227b;
+        --brutal-lightLime: #4c6a0c;
+        --brutal-lightYellow: #796105;
+      }
+
+      body {
+        background-color: var(--brutal-bg);
+        color: var(--brutal-fg);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Space Grotesk", sans-serif;
+      }
+      /* Brutalist utility class for borders */
+      .border-brutal {
+        border: 2px solid var(--brutal-fg);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body class="selection:bg-brutal-accent selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
